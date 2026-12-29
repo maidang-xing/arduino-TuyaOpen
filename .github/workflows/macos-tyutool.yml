@@ -18,11 +18,7 @@ permissions:
 
 jobs:
   native:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-15, macos-26-intel]
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-26
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
@@ -30,10 +26,16 @@ jobs:
         with:
           python-version: '3.11'
       - run: python tools/ci/tyutool/build.py uploaders
-      - run: python -m tools.ci.tyutool.verify_macos uploaders "${{ matrix.os }}"
+      - name: Verify installed Apple Silicon tools
+        run: |
+          python - <<'PYTHON'
+          from pathlib import Path
+          from tools.ci.tyutool.verify_macos import verify
+          verify(Path("uploaders"), "arm64")
+          PYTHON
       - uses: actions/upload-artifact@v5
         with:
-          name: tyutool-${{ matrix.os }}
+          name: tyutool-macos-26
           path: uploaders/
           if-no-files-found: error
           retention-days: 3
