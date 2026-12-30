@@ -24,6 +24,9 @@ class CoreIoTest(unittest.TestCase):
     def test_wire_and_uart_lifecycle(self):
         self.check_bus("-DTUYA_HAS_AUX_UART")
 
+    def test_board_wire_port_one(self):
+        self.check_bus("-DTUYA_HAS_AUX_UART", "-DTUYA_DEFAULT_WIRE_PORT=1")
+
     def test_s3_usb_lifecycle(self):
         self.check_bus("-DARDUINO_CHIP_esp32s3", "-DTUYA_CONSOLE_usb")
 
@@ -51,6 +54,7 @@ class CoreIoTest(unittest.TestCase):
             for name in ("WiFiScan.h", "WiFiScan.cpp"):
                 shutil.copy(ROOT / "libraries/WiFi/src" / name, tmp)
             binary = tmp / "wifi"
-            subprocess.run(["g++", "-std=c++11", "-I", tmp, Path(__file__).parent / "fixtures/scan.cpp",
-                            "-o", binary], check=True)
-            subprocess.run([binary], check=True, timeout=5)
+            for flags in ([], ["-DARDUINO_CHIP_esp32"]):
+                subprocess.run(["g++", "-std=c++11", *flags, "-I", tmp, Path(__file__).parent / "fixtures/scan.cpp",
+                                "-o", binary], check=True)
+                subprocess.run([binary], check=True, timeout=5)

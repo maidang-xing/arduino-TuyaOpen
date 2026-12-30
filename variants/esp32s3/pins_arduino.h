@@ -10,11 +10,11 @@
 #if defined(ARDUINO_WAVESHARE_ESP32S3_AMOLED_18)
 // The panel owns SPI2_HOST. Route the SD bus through SPI3_HOST.
 #define TUYA_DEFAULT_SPI_PORT TUYA_SPI_NUM_1
-#define SDA           15
-#define SCL           14
-#define PIN_SPI1_MISO 3
-#define PIN_SPI1_MOSI 1
-#define PIN_SPI1_SCK  2
+#define SDA                   15
+#define SCL                   14
+#define PIN_SPI1_MISO         3
+#define PIN_SPI1_MOSI         1
+#define PIN_SPI1_SCK          2
 // SD CS is TCA9554 EXIO7, not an ESP GPIO. Disable hardware CS in TKL.
 #define PIN_SPI1_CS        0
 #define SD_CS_EXPANDER_PIN 7
@@ -66,7 +66,9 @@
 #define SDA           41
 #define SCL           42
 #define OLED_I2C_ADDR 0x3C
-#elif defined(ARDUINO_DNESP32S3) || defined(ARDUINO_ESP32S3_BREAD_COMPACT_WIFI)
+#define OLED_WIDTH    128
+#define OLED_HEIGHT   64
+#elif defined(ARDUINO_DNESP32S3)
 #define SDA 41
 #define SCL 42
 #else
@@ -87,7 +89,7 @@
 #define BUTTON_BUILTIN 0
 #endif
 #ifndef LED_BUILTIN
-#if defined(ARDUINO_ESP32S3) || defined(ARDUINO_ESP32S3_BREAD_COMPACT_WIFI)
+#if defined(ARDUINO_ESP32S3)
 #define LED_BUILTIN 48
 #else
 // No directly driven indicator. The TKL GPIO driver rejects out-of-range pins.
